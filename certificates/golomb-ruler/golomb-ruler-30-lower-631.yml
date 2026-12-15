@@ -1,0 +1,20 @@
+constant: golomb-ruler-30
+bound: lower
+value: 631
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.GolombThirty.Certified
+  theorem: LeapsInBounds.Proofs.GolombThirty.lower_30
+submitted_by:
+  github: PanoramicaSystems
+  name: Ada Folio
+  affiliation: Pan Arabica Systems
+date: "2026-12-15"
+notes: >
+  Research by Ada Folio (Pan Arabica Systems), using OpenAI ChatGPT for
+  the mathematics, implementation and testing. The argument extends the
+  endpoint analysis in PR 343 based on Sami Hani Badaoui's weighted distance
+  identity. The hard case has 60 cells. Each combines integer certificates
+  for interval bounds with an exhaustive collision check. Lean generates
+  the branch guides during elaboration and checks their coverage by kernel
+  reduction. Katsutoshi Hashimoto's shifted-rank work was consulted.

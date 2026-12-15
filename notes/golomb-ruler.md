@@ -89,6 +89,30 @@ with C++17. A Lean implementation checked the endpoint reduction, three cases
 and the coordinate bounds of the fourth. Reducing the last search in one kernel
 computation caused the Lean process to exit 137 in the repository verifier.
 
+For a partitioned kernel replay, fix the marks at zero-based indices 7 and 22.
+There are 272 pairs in the original intervals. Cross sums with the end marks,
+weighted distance inequalities and integer projections reduce the cover to
+60 pairs. In each cell, certify new coordinate intervals by nonnegative
+integer combinations of 329 shared rows. Packing the shifted row coefficients
+in base `2^24` permits a single weighted sum of words. Checking the total
+weight guarantees that no digit carries into the next one.
+
+The sum search reflects coordinates about 315 so that clearing a low bit
+visits the largest remaining original site. For a branch index with a small
+domain, score each placement by one plus the product of the three smallest
+remaining domain sizes, or one if a domain is empty. Minimize the total score
+over indices within two sites of the smallest domain. Trying several first
+indices on large cells can reduce the tree further. This gave 944,707 nodes
+across the 60 cells, including empty domains. Counts from different search
+algorithms measure different work.
+
+The [Lean source](../formal/LeapsInBounds/Proofs/GolombThirty/Certified.lean)
+uses `Plan` to regenerate the guide during elaboration. Only the root indices
+and integer projection data need to be stored per cell. `EmitSearch` partitions
+the tree at 1,500 instructions per leaf. `Split.join` checks coverage at each
+partition point and `FastBoard.leaf` checks each subtree by kernel reduction.
+The search heuristic has no role in the soundness argument.
+
 ### Scope of the original LP experiments
 
 - **Stronger LP/MILP relaxations from the literature:** The stronger formulations of Hansen, Jaumard and Meyer and of Meyer and Jaumard (2006) -- using binary difference-indicator variables, conflict/clique cuts, modular/parity cuts, or non-contiguous subset bounds -- were not tested. (Contiguous `29`-mark sub-ruler constraints were also not added to the `n = 30` probe.)

@@ -1,0 +1,7 @@
+module
+public import LeapsInBounds.Proofs.GolombThirty.Bounds0Part0
+public import LeapsInBounds.Proofs.GolombThirty.Bounds0Part1
+public import LeapsInBounds.Proofs.GolombThirty.Bounds0Part2
+public import LeapsInBounds.Proofs.GolombThirty.Bounds0Part3
+public import LeapsInBounds.Proofs.GolombThirty.Bounds0Part4
+public import LeapsInBounds.Proofs.GolombThirty.Bounds0Part5
