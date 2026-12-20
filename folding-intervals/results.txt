@@ -1,0 +1,18 @@
+m n permutations legal stamp_count codes_before codes_after upper_bound wrong_index_losses
+1 2 2 2 1 2 2 2 0
+1 3 6 6 1 6 6 6 6
+1 4 24 16 1 24 18 18 8
+1 5 120 50 1 80 56 56 18
+1 6 720 144 1 300 192 192 68
+1 7 5040 462 1 1050 630 630 204
+1 8 40320 1392 1 3920 2160 2160 684
+1 9 362880 4536 1 14112 7272 7272 2078
+2 2 24 8 2 12 12 24 0
+2 3 720 60 2 360 330 660 36
+2 4 40320 320 2 11760 8790 17580 144
+3 2 720 60 6 100 100 600 0
+3 3 362880 1368 6 42000 37520 225120 876
+4 2 40320 320 16 980 980 15680 0
+PASS. Totals for permutations, legal stacks, raw codes, retained codes,
+and legal stacks rejected by the deliberately wrong compressed-index test
+854096 8744 74706 58068 4122

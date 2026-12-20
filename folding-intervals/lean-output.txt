@@ -1,0 +1,10 @@
+'_private.Enhanced.0.LeapsInBounds.Proofs.MapFoldingCatalan.closed_hits_first' depends on axioms: [propext, Quot.sound]
+'_private.Enhanced.0.LeapsInBounds.Proofs.MapFoldingCatalan.boundary_partner_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.Enhanced.0.LeapsInBounds.Proofs.MapFoldingCatalan.adjacent_peak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.Enhanced.0.LeapsInBounds.Proofs.MapFoldingCatalan.no_common_peak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

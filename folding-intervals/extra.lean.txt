@@ -1,0 +1,81 @@
+
+/- Supplement for the interval argument. Width is n+1.
+   These are structural lemmas only. No numerical upper bound is assumed. -/
+
+/-- Every nonempty subset closed under the two horizontal partner maps
+contains a first-column level. This applies even to sets wrapping around
+the end of the stack, and needs no noncrossing assumption. -/
+private theorem closed_hits_first (s : Stack m n) (X : Set (Lev m n))
+    (hn : X.Nonempty)
+    (hc : ∀ p x, x ∈ X → mate s p x ∈ X) :
+    ∃ i : Fin m, s (i, 0) ∈ X := by
+  obtain ⟨x, hx⟩ := hn
+  obtain ⟨⟨i, j⟩, rfl⟩ := s.surjective x
+  refine ⟨i, ?_⟩
+  induction j using Fin.induction with
+  | zero => exact hx
+  | succ j ih =>
+    let p : Fin 2 := ⟨j.val % 2, by omega⟩
+    have hj : step p j.castSucc = j.succ := by
+      simp [step, p, j.isLt, Fin.ext_iff]
+    have he : mate s p (s (i, j.castSucc)) = s (i, j.succ) := by
+      rw [mate_cell, hj]
+    apply ih
+    have h := hc p _ hx
+    rw [← he, mate_twice] at h
+    exact h
+
+/-- When the row has at least three cells, no moving edge has
+both ends in the two boundary columns. -/
+private theorem boundary_partner_interior (s : Stack m n) (hn : 2 ≤ n)
+    (p : Fin 2) (x : Lev m n) (hmove : mate s p x ≠ x)
+    (hb : (s.symm x).2 = 0 ∨ (s.symm x).2 = Fin.last n) :
+    (s.symm (mate s p x)).2 ≠ 0 ∧ (s.symm (mate s p x)).2 ≠ Fin.last n := by
+  obtain ⟨⟨i,j⟩, rfl⟩ := s.surjective x
+  simp only [mate_cell, Equiv.symm_apply_apply] at hb hmove ⊢
+  have h : step p j ≠ j := fun e => hmove (by rw [e])
+  have hd := step_dir p j h
+  have lim : (step p j).val < n + 1 := (step p j).isLt
+  clear hmove h
+  simp only [ne_eq, Fin.ext_iff, Fin.val_zero, Fin.val_last] at hb ⊢
+  omega
+
+/-- A rise followed by a fall at consecutive stack levels forces an arc. -/
+private theorem adjacent_peak {s : Stack m n} (hs : IsFolding s)
+    (p : Fin 2) (x y : Lev m n) (hadj : x.val + 1 = y.val)
+    (hu : x < mate s p x) (hd : mate s p y < y) : mate s p x = y := by
+  by_contra h
+  have ne : mate s p y ≠ x := by
+    intro e
+    apply h
+    rw [← e, mate_twice]
+  have lt1 : (mate s p y).val ≠ x.val := fun e => ne (Fin.ext e)
+  have lt2 : (mate s p x).val ≠ y.val := fun e => h (Fin.ext e)
+  change x.val < (mate s p x).val at hu
+  change (mate s p y).val < y.val at hd
+  exact nested_mate hs p y x (Fin.lt_def.mpr (by omega)) (Fin.lt_def.mpr (by omega)) (Fin.lt_def.mpr (by omega))
+
+/-- The original peak test refers to one pair of global levels. -/
+private theorem no_common_peak {s : Stack m n} (hs : IsFolding s)
+    (x y : Lev m n) (hadj : x.val + 1 = y.val)
+    (hu : ∀ p, x < mate s p x) (hd : ∀ p, mate s p y < y) : False := by
+  have h p := adjacent_peak hs p x y hadj (hu p) (hd p)
+  have e := (h 0).trans (h 1).symm
+  have he := congrArg Prod.snd (s.injective e)
+  change step 0 (s.symm x).2 = step 1 (s.symm x).2 at he
+  have hne (p : Fin 2) : step p (s.symm x).2 ≠ (s.symm x).2 := by
+    intro hstep
+    have hx := hu p
+    unfold mate at hx
+    rw [hstep, Prod.mk.eta, Equiv.apply_symm_apply] at hx
+    exact lt_irrefl _ hx
+  have h0 := step_dir 0 _ (hne 0)
+  have h1 := step_dir 1 _ (hne 1)
+  rw [he] at h0
+  simp only [Fin.val_zero, Fin.val_one] at h0 h1
+  omega
+
+#print axioms closed_hits_first
+#print axioms boundary_partner_interior
+#print axioms adjacent_peak
+#print axioms no_common_peak
