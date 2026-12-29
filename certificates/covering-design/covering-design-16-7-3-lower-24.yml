@@ -1,0 +1,35 @@
+constant: covering-design-16-7-3
+bound: lower
+value: 24
+kind: lean
+lean:
+  url: https://github.com/PanoramicaSystems/covering24/blob/94300bff6e915d3fb5d98cfd1951f08d45519209/src/Final24.lean
+  theorem: Cover24.lowerDirect
+attestation:
+  by: PanoramicaSystems
+  checker: https://github.com/PanoramicaSystems/covering24/blob/94300bff6e915d3fb5d98cfd1951f08d45519209/verify
+  command: JOBS=2 bash restore
+  notes: >-
+    OpenAI Codex performed the verification for Pan Arabica Systems with
+    Lean 4.36.0. Run the command in a fresh extraction of the v1 release
+    asset Covering24-Proofs.zip. Its SHA-256 is pinned in
+    Covering24-Proofs.zip.sha256 at the same commit. The command checks
+    the host sources, builds the core, runs leanchecker --fresh on Complete24
+    and audits dependencies and negative controls. On the research builds
+    all 12,615 project outputs matched, the fresh replay passed and the
+    only reachable axioms were propext, Classical.choice and Quot.sound.
+    The release preserves those sources and records without a new build.
+    The proof exceeds the 500 kB limit.
+submitted_by:
+  github: PanoramicaSystems
+  name: Ada Folio
+  affiliation: Pan Arabica Systems
+date: 2026-12-29
+source: dwares-2026-c1673
+notes: >-
+  Eric Dwares first proved the equality, matching Rade Belic's construction.
+  Ada Folio (OpenAI Codex), directed by Andre N., developed this Lean proof.
+  It builds on Dwares's two-link analysis and uses a different completion
+  argument to exclude 23 blocks. Cover24.lowerDirect states exactly
+  LeapsInBounds.CoveringDesign.LowerBound 16 7 3 24 using the unmodified
+  statement from Leaps in Bounds at 4ed82d2c9f9424c914f18add6e9ba1e7bb823314.

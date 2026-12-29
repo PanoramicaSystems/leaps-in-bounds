@@ -12598,6 +12598,13 @@ dwares-2026-c1484:
   notes: "Theorem 1 excludes 23 blocks by enumerating two point links and bounding the incidences needed to cover the remaining quadruples. This proves optimality of R. Belic’s 1997 construction. The manuscript is dated 21 December. The computational supplement was made public on 22 December UTC at https://doi.org/10.5281/zenodo.25510313."
   added_by: edwares
 
+dwares-2026-c1673:
+  string: "E. Dwares, The covering number C(16,7,3), Hexagon preprint 2612.05611v1 (2026)."
+  date: "2026-12-21"
+  url: "https://hexagonmath.org/2612.05611v1"
+  notes: "Theorem 1 (p. 1) proves optimality of R. Belic’s 1998 construction. The proof excludes 23 blocks by analysing pairs of point links, certifying residual completion problems and applying a rank bound."
+  added_by: PanoramicaSystems
+
 dwares-2026-c1563:
   string: "E. Dwares, An alternative computer-assisted proof of C(15,6,3) = 31 via maximum pair multiplicity, Hexagon preprint 2612.05693v1 (2026)."
   date: "2026-12-21"
